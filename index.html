@@ -7,20 +7,22 @@
 <title>EarnPro</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+body{margin:0;font-family:Arial;background:#eef3fa;color:#172033}
 header{background:#1456c0;color:white;text-align:center;padding:18px}
-main{max-width:520px;margin:auto;padding:16px}
-.panel{background:white;padding:18px;border-radius:15px;margin:14px 0;box-shadow:0 3px 12px #0001}
-input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
-button{border:0;border-radius:10px;padding:13px;background:#1456c0;color:white;font-size:15px;cursor:pointer}
-.primary{width:100%}
+main{max-width:500px;margin:auto;padding:16px}
+.panel{background:white;padding:20px;border-radius:15px;margin:14px 0;box-shadow:0 3px 12px #0001}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
+button{padding:13px;border:0;border-radius:9px;background:#1456c0;color:white;font-size:15px;cursor:pointer}
+.primary{width:100%;margin:7px 0}
+.google{background:#db4437}
+.phone{background:#16834a}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:white;color:#172033;border:1px solid #dce4f0;min-height:100px;font-weight:bold}
-.tile span{display:block;font-size:26px;margin-bottom:8px}
+.tile{background:white;color:#172033;border:1px solid #dce4f0;min-height:95px;font-weight:bold}
+.tile span{display:block;font-size:25px;margin-bottom:7px}
 .hidden{display:none}
-.balance{font-size:30px;font-weight:bold;color:#16834a}
+.balance{font-size:30px;color:#16834a;font-weight:bold}
 .small{font-size:13px;color:#64748b}
-.task{padding:12px;border:1px solid #ddd;border-radius:10px;margin:10px 0}
+.task{border:1px solid #ddd;border-radius:9px;padding:12px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -32,185 +34,145 @@ button{border:0;border-radius:10px;padding:13px;background:#1456c0;color:white;f
 
 <section id="login" class="panel">
 <h2 id="welcome">EarnPro-க்கு வரவேற்கிறோம்!</h2>
-<label id="languageLabel">மொழியைத் தேர்வு செய்யுங்கள்</label>
+<label>Language / மொழி</label>
 <select id="lang" onchange="changeLang()">
 <option value="ta">தமிழ்</option>
 <option value="en">English</option>
 </select>
-<input id="username" placeholder="உங்கள் பெயர்">
-<button class="primary" onclick="login()" id="loginBtn">Login</button>
+
+<input id="name" placeholder="உங்கள் பெயர்">
+<button class="primary google" onclick="demoLogin('Gmail')">🔴 Continue with Gmail</button>
+<button class="primary phone" onclick="phoneLogin()">📱 Mobile OTP Login</button>
+<p class="small" id="note">இவை Demo Login மட்டுமே. உண்மையான Gmail / OTP இணைக்கப்படவில்லை.</p>
 </section>
 
 <section id="home" class="hidden">
 <div class="panel">
 <h3 id="hello">வணக்கம்!</h3>
-<p id="balanceLabel">Demo Balance</p>
+<p>Demo Balance</p>
 <div class="balance">₹ <span id="balance">0</span></div>
-<p class="small" id="demoNote">இது Demo கணக்கு. உண்மையான பணம் அல்ல.</p>
+<p class="small">இது உண்மையான பணம் அல்ல.</p>
 </div>
 <div class="grid">
-<button class="tile" onclick="openPage('tasks')"><span>📋</span><b id="tTasks">தினசரி Tasks</b></button>
-<button class="tile" onclick="openPage('ads')"><span>📺</span><b id="tAds">Ads பார்க்க</b></button>
-<button class="tile" onclick="openPage('refer')"><span>👥</span><b id="tRefer">Refer & Earn</b></button>
-<button class="tile" onclick="openPage('wallet')"><span>👛</span><b id="tWallet">Wallet</b></button>
-<button class="tile" onclick="openPage('upi')"><span>🏦</span><b id="tUpi">UPI Withdrawal</b></button>
-<button class="tile" onclick="openPage('bonus')"><span>🎁</span><b id="tBonus">Bonus</b></button>
+<button class="tile" onclick="openPage('tasks')"><span>📋</span>Daily Tasks</button>
+<button class="tile" onclick="openPage('ads')"><span>📺</span>Watch Ads</button>
+<button class="tile" onclick="openPage('refer')"><span>👥</span>Refer & Earn</button>
+<button class="tile" onclick="openPage('wallet')"><span>👛</span>My Wallet</button>
+<button class="tile" onclick="openPage('upi')"><span>🏦</span>UPI Withdrawal</button>
+<button class="tile" onclick="openPage('bonus')"><span>🎁</span>Bonus</button>
 </div>
+<button class="primary" onclick="logout()">Logout</button>
 </section>
 
-<section id="detail" class="panel hidden">
-<h2 id="detailTitle"></h2>
-<div id="detailBody"></div>
+<section id="details" class="panel hidden">
+<h2 id="title"></h2>
+<div id="content"></div>
 <br>
-<button onclick="goHome()" id="backBtn">← திரும்ப</button>
+<button onclick="back()">← Back</button>
 </section>
 
 </main>
-
 <script>
 let balance=0;
-let currentLang="ta";
-let completed={};
-
-const translations={
+let language="ta";
+const text={
 ta:{
 welcome:"EarnPro-க்கு வரவேற்கிறோம்!",
-language:"மொழியைத் தேர்வு செய்யுங்கள்",
+note:"இவை Demo Login மட்டுமே. உண்மையான Gmail / OTP இணைக்கப்படவில்லை.",
 name:"உங்கள் பெயரை உள்ளிடுங்கள்",
-login:"உள்ளே செல்லுங்கள்",
 hello:"வணக்கம்",
-balance:"Demo Balance",
-note:"இது Demo கணக்கு. உண்மையான பணம் அல்ல.",
 tasks:"தினசரி Tasks",
-ads:"Ads பார்க்க",
+ads:"விளம்பரங்கள்",
 refer:"Refer & Earn",
 wallet:"என் Wallet",
 upi:"UPI பணம் பெறுதல்",
 bonus:"Bonus",
-back:"← திரும்ப",
-taskTitle:"தினசரி Tasks",
-taskText:"இவை மாதிரி Tasks மட்டுமே. உண்மையான Task சரிபார்ப்பு இன்னும் இணைக்கப்படவில்லை.",
-adsText:"விளம்பர சேவை இன்னும் இணைக்கப்படவில்லை. உண்மையான Ads பார்த்து பணம் பெறும் வசதி தற்போது இல்லை.",
-referText:"உங்கள் நண்பர்களை EarnPro பற்றி அறிமுகப்படுத்துங்கள். உண்மையான Referral கண்காணிப்பு இன்னும் இல்லை.",
-walletText:"உங்கள் Demo Balance:",
-upiText:"Demo-வில் UPI பணம் அனுப்ப முடியாது. உண்மையான பணப் பரிவர்த்தனை வசதி இன்னும் இணைக்கப்படவில்லை.",
-bonusText:"Bonus வசதி விரைவில் இணைக்கப்படும். இப்போது இது Demo மட்டும்.",
-done:"முடிந்தது",
-taskOne:"EarnPro அறிமுகத்தைப் படிக்கவும்",
-taskTwo:"Wallet பகுதியைப் பார்க்கவும்",
-taskThree:"Bonus பகுதியைப் பார்க்கவும்",
-logout:"Logout"
+taskInfo:"இவை மாதிரி Tasks மட்டுமே. உண்மையான Task சரிபார்ப்பு இன்னும் இல்லை.",
+adsInfo:"விளம்பர சேவை இன்னும் இணைக்கப்படவில்லை. உண்மையான Ads வருமானம் கிடையாது.",
+referInfo:"Referral வசதி Demo மட்டுமே. உண்மையான Referral கண்காணிப்பு இல்லை.",
+walletInfo:"உங்கள் Demo Balance:",
+upiInfo:"உண்மையான UPI பணப் பரிவர்த்தனை இன்னும் இணைக்கப்படவில்லை.",
+bonusInfo:"இது Bonus Demo பகுதி.",
+back:"திரும்ப",
+logged:"Demo Login வெற்றி!",
+phone:"Mobile OTP உண்மையாக அனுப்பப்படவில்லை. இது Demo மட்டுமே."
 },
 en:{
 welcome:"Welcome to EarnPro!",
-language:"Choose Language",
+note:"Demo Login only. Real Gmail / OTP is not connected.",
 name:"Enter your name",
-login:"Login",
 hello:"Hello",
-balance:"Demo Balance",
-note:"This is a demo account. No real money.",
 tasks:"Daily Tasks",
 ads:"Watch Ads",
 refer:"Refer & Earn",
 wallet:"My Wallet",
 upi:"UPI Withdrawal",
 bonus:"Bonus",
-back:"← Back",
-taskTitle:"Daily Tasks",
-taskText:"These are sample tasks only. Real task verification is not connected yet.",
-adsText:"Ad service is not connected yet. You cannot earn money by watching ads at present.",
-referText:"Introduce EarnPro to your friends. Real referral tracking is not connected yet.",
-walletText:"Your demo balance:",
-upiText:"UPI transfers are not available in this demo. Real payment service is not connected.",
-bonusText:"Bonus service will be added later. This is only a demo.",
-done:"Completed",
-taskOne:"Read about EarnPro",
-taskTwo:"Visit the Wallet section",
-taskThree:"Visit the Bonus section",
-logout:"Logout"
+taskInfo:"Sample tasks only. Real task verification is not available.",
+adsInfo:"Ad service is not connected. No real ad earnings.",
+referInfo:"Referral is only a demo. Real tracking is not connected.",
+walletInfo:"Your demo balance:",
+upiInfo:"Real UPI payments are not connected.",
+bonusInfo:"This is the bonus demo section.",
+back:"Back",
+logged:"Demo Login successful!",
+phone:"No real OTP was sent. This is only a demo."
 }
 };
-
 function changeLang(){
-currentLang=document.getElementById("lang").value;
-let w=translations[currentLang];
-document.getElementById("welcome").textContent=w.welcome;
-document.getElementById("languageLabel").textContent=w.language;
-document.getElementById("username").placeholder=w.name;
-document.getElementById("loginBtn").textContent=w.login;
-document.getElementById("tTasks").textContent=w.tasks;
-document.getElementById("tAds").textContent=w.ads;
-document.getElementById("tRefer").textContent=w.refer;
-document.getElementById("tWallet").textContent=w.wallet;
-document.getElementById("tUpi").textContent=w.upi;
-document.getElementById("tBonus").textContent=w.bonus;
-document.getElementById("balanceLabel").textContent=w.balance;
-document.getElementById("demoNote").textContent=w.note;
-document.getElementById("backBtn").textContent=w.back;
+language=document.getElementById("lang").value;
+let t=text[language];
+document.getElementById("welcome").textContent=t.welcome;
+document.getElementById("note").textContent=t.note;
+document.getElementById("name").placeholder=t.name;
 }
-
-function login(){
-let name=document.getElementById("username").value.trim();
-if(!name){
-alert(currentLang==="ta"?"உங்கள் பெயரை உள்ளிடுங்கள்":"Please enter your name");
-return;
+function demoLogin(method){
+let n=document.getElementById("name").value.trim();
+if(!n){alert(text[language].name);return;}
+alert(text[language].logged+" ("+method+")");
+enterHome(n);
 }
+function phoneLogin(){
+let n=document.getElementById("name").value.trim();
+if(!n){alert(text[language].name);return;}
+alert(text[language].phone);
+enterHome(n);
+}
+function enterHome(n){
 document.getElementById("login").classList.add("hidden");
 document.getElementById("home").classList.remove("hidden");
-document.getElementById("hello").textContent=
-translations[currentLang].hello+", "+name+"!";
+document.getElementById("hello").textContent=text[language].hello+", "+n+"!";
 }
-
-function openPage(page){
-let w=translations[currentLang];
-let title="",body="";
-if(page==="tasks"){
-title=w.taskTitle;
-body=`<p>${w.taskText}</p>
-<div class="task">📖 ${w.taskOne}</div>
-<div class="task">👛 ${w.taskTwo}</div>
-<div class="task">🎁 ${w.taskThree}</div>`;
+function openPage(p){
+let t=text[language],title="",body="";
+if(p==="tasks"){
+title=t.tasks;
+body="<p>"+t.taskInfo+"</p><div class='task'>📖 Read EarnPro introduction</div><div class='task'>👛 Visit Wallet</div><div class='task'>🎁 Visit Bonus</div>";
 }
-if(page==="ads"){
-title=w.ads;
-body="<p>"+w.adsText+"</p>";
-}
-if(page==="refer"){
-title=w.refer;
-body="<p>"+w.referText+"</p><button onclick='shareApp()'>"+(currentLang==="ta"?"பகிரவும்":"Share")+"</button>";
-}
-if(page==="wallet"){
-title=w.wallet;
-body="<h2>₹ "+balance+"</h2><p>"+w.walletText+"</p>";
-}
-if(page==="upi"){
-title=w.upi;
-body="<p>"+w.upiText+"</p><input placeholder='UPI ID' disabled><button disabled>"+(currentLang==="ta"?"பணம் பெற":"Withdraw")+"</button>";
-}
-if(page==="bonus"){
-title=w.bonus;
-body="<p>"+w.bonusText+"</p>";
-}
+if(p==="ads"){title=t.ads;body="<p>"+t.adsInfo+"</p>";}
+if(p==="refer"){title=t.refer;body="<p>"+t.referInfo+"</p><button onclick='shareApp()'>Share</button>";}
+if(p==="wallet"){title=t.wallet;body="<h2>₹ "+balance+"</h2><p>"+t.walletInfo+"</p>";}
+if(p==="upi"){title=t.upi;body="<p>"+t.upiInfo+"</p>";}
+if(p==="bonus"){title=t.bonus;body="<p>"+t.bonusInfo+"</p>";}
 document.getElementById("home").classList.add("hidden");
-document.getElementById("detail").classList.remove("hidden");
-document.getElementById("detailTitle").textContent=title;
-document.getElementById("detailBody").innerHTML=body;
+document.getElementById("details").classList.remove("hidden");
+document.getElementById("title").textContent=title;
+document.getElementById("content").innerHTML=body;
 }
-
-function goHome(){
-document.getElementById("detail").classList.add("hidden");
+function back(){
+document.getElementById("details").classList.add("hidden");
 document.getElementById("home").classList.remove("hidden");
 }
-
-function shareApp(){
-let message="Join EarnPro!";
-if(navigator.share){
-navigator.share({title:"EarnPro",text:message,url:location.href});
-}else{
-alert(message+" "+location.href);
+function logout(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("details").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("name").value="";
 }
+function shareApp(){
+if(navigator.share){navigator.share({title:"EarnPro",url:location.href});}
+else{alert(location.href);}
 }
 </script>
 </body>
 </html>
-
