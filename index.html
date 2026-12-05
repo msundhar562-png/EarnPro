@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EarnPro</title>
+<style>
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172033}
+header{background:#1746a2;color:white;padding:20px;text-align:center}
+.balance{background:#1746a2;color:white;margin:15px;padding:20px;border-radius:15px}
+main{padding:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:white;padding:22px 8px;border-radius:13px;text-align:center;font-weight:bold;box-shadow:0 2px 7px #ddd;cursor:pointer}
+button{background:#1746a2;color:white;border:0;padding:12px;border-radius:8px}
+#details{display:none;background:white;padding:20px;margin-top:18px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>EarnPro</h1>
+<p>Work • Earn • Grow</p>
+</header>
+<main>
+<div id="login">
+<h2>Welcome to EarnPro</h2>
+<p>Please enter your name to continue</p>
+<input id="username" placeholder="Your name">
+<button onclick="login()">Login</button>
+</div>
+<div id="app" style="display:none">
+<div class="balance">
+<p>My Demo Balance</p>
+<h1>₹0.00</h1>
+<p>Demo balance only</p>
+</div>
+<h2>Hello, <span id="user"></span>!</h2>
+<p>Choose your activity</p>
+<div class="grid">
+<div class="item" onclick="show('Daily Tasks','Tasks are demo only. Real task verification is not active.')">📅<p>Daily Tasks</p></div>
+<div class="item" onclick="show('Watch Ads','Ad watching is not active yet.')">📺<p>Watch Ads</p></div>
+<div class="item" onclick="show('Refer & Earn','Referral tracking is not active yet.')">👥<p>Refer & Earn</p></div>
+<div class="item" onclick="show('My Wallet','Your demo balance is ₹0.00.')">💰<p>My Wallet</p></div>
+<div class="item" onclick="show('UPI Withdrawal','Real UPI payments are not active yet.')">🏦<p>UPI Withdrawal</p></div>
+<div class="item" onclick="show('Bonus','Bonus feature coming soon.')">🎁<p>Bonus</p></div>
+</div>
+<div id="details">
+<h3 id="heading"></h3>
+<p id="message"></p>
+<button onclick="closeDetails()">Back</button>
+</div>
+<p><button onclick="logout()">Logout</button></p>
+<p>Important: This is a demo app. Real earning and UPI payments are not active.</p>
+</div>
+</main>
+<script>
+function login(){
+let name=document.getElementById('username').value.trim();
+if(!name){alert('Enter your name');return;}
+document.getElementById('user').innerText=name;
+document.getElementById('login').style.display='none';
+document.getElementById('app').style.display='block';
+}
+function logout(){
+document.getElementById('app').style.display='none';
+document.getElementById('login').style.display='block';
+}
+function show(title,message){
+document.getElementById('heading').innerText=title;
+document.getElementById('message').innerText=message;
+document.getElementById('details').style.display='block';
+document.getElementById('details').scrollIntoView({behavior:'smooth'});
+}
+function closeDetails(){
+document.getElementById('details').style.display='none';
+}
+</script>
+</body>
+</html>
