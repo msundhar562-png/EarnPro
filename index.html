@@ -69,11 +69,12 @@ async function verifyOTP(){
   const msg = document.getElementById("message");
   if(!token){msg.textContent="OTP enter pannunga.";return;}
   msg.textContent="Verifying...";
-  const {data,error} = await client.auth.verifyOtp({
-    email, token, type:"email"
-  });
-  if(error){msg.textContent=error.message;return;}
-  openHome(email);
+  const {error} = await client.auth.signInWithOtp({
+  email,
+  options: {
+    emailRedirectTo: "https://msundhar562-png.github.io/EarnPro/"
+  }
+});
 }
 
 function openHome(email){
