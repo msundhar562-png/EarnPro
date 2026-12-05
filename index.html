@@ -24,7 +24,6 @@ button{background:#1746a2;color:white;border:0;padding:12px;border-radius:8px}
 <main>
 <div id="login">
 <h2>Welcome to EarnPro</h2>
-<p>Please enter your name to continue</p>
 <input id="username" placeholder="Your name">
 <button onclick="login()">Login</button>
 </div>
@@ -35,28 +34,27 @@ button{background:#1746a2;color:white;border:0;padding:12px;border-radius:8px}
 <p>Demo balance only</p>
 </div>
 <h2>Hello, <span id="user"></span>!</h2>
-<p>Choose your activity</p>
+<h3>Choose your activity</h3>
 <div class="grid">
-<div class="item" onclick="show('Daily Tasks','Tasks are demo only. Real task verification is not active.')">📅<p>Daily Tasks</p></div>
-<div class="item" onclick="show('Watch Ads','Ad watching is not active yet.')">📺<p>Watch Ads</p></div>
-<div class="item" onclick="show('Refer & Earn','Referral tracking is not active yet.')">👥<p>Refer & Earn</p></div>
-<div class="item" onclick="show('My Wallet','Your demo balance is ₹0.00.')">💰<p>My Wallet</p></div>
-<div class="item" onclick="show('UPI Withdrawal','Real UPI payments are not active yet.')">🏦<p>UPI Withdrawal</p></div>
-<div class="item" onclick="show('Bonus','Bonus feature coming soon.')">🎁<p>Bonus</p></div>
+<button onclick="show('Daily Tasks','Daily tasks are coming soon. Real task verification is not active.')">📅 Daily Tasks</button>
+<button onclick="show('Watch Ads','Ad watching is coming soon. Ads are not active yet.')">📺 Watch Ads</button>
+<button onclick="show('Refer & Earn','Referral tracking is coming soon.')">👥 Refer & Earn</button>
+<button onclick="show('My Wallet','Your demo balance is ₹0.00.')">💰 My Wallet</button>
+<button onclick="show('UPI Withdrawal','Real UPI withdrawal is not active yet.')">🏦 UPI Withdrawal</button>
+<button onclick="show('Bonus','Bonus feature is coming soon.')">🎁 Bonus</button>
 </div>
 <div id="details">
-<h3 id="heading"></h3>
+<h2 id="heading"></h2>
 <p id="message"></p>
 <button onclick="closeDetails()">Back</button>
 </div>
 <p><button onclick="logout()">Logout</button></p>
-<p>Important: This is a demo app. Real earning and UPI payments are not active.</p>
 </div>
 </main>
 <script>
 function login(){
 let name=document.getElementById('username').value.trim();
-if(!name){alert('Enter your name');return;}
+if(!name){alert('Please enter your name');return;}
 document.getElementById('user').innerText=name;
 document.getElementById('login').style.display='none';
 document.getElementById('app').style.display='block';
@@ -77,3 +75,4 @@ document.getElementById('details').style.display='none';
 </script>
 </body>
 </html>
+
